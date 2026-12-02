@@ -34,6 +34,7 @@ public class Ball : MonoBehaviour
 
     [Header("Particles")]
     [SerializeField] private Particle _particle;
+    [SerializeField] private BounceManager _bManager;
 
     [Header("Other")]
     [SerializeField] private float _waitAtSpawn; //Time before the ball moves at spawn
@@ -119,6 +120,7 @@ public class Ball : MonoBehaviour
                 if (Target.AddBounce)
                 {
                     Bounce++;
+                    _bManager.Particle();
                 }
                 else
                 {

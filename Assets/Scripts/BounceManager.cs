@@ -14,6 +14,7 @@ public class BounceManager : MonoBehaviour
     private List<float> _shakeY = new List<float>();
     [SerializeField] private float _speedMult;
     [SerializeField] private float _mult;
+    [SerializeField] private SeekingParticle _particle;
 
     private void Start()
     {
@@ -78,6 +79,24 @@ public class BounceManager : MonoBehaviour
                 {
                     _backgrounds[i].transform.localPosition = Vector3.zero;
                 }
+            }
+        }
+    }
+
+    public void Particle()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            SeekingParticle p = Instantiate(_particle, GlobalManager.Instance.Ball.transform.position, Quaternion.identity);
+            if (_current < 7)
+            {
+                p.Target = _imgs[_current].transform;
+                p.Img.color = _imgs[_current].color;
+            }
+            else
+            {
+                p.Target = _imgs[6].transform;
+                p.Img.color = _imgs[6].color;
             }
         }
     }
