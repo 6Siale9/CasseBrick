@@ -6,6 +6,7 @@ using TMPro;
 
 public class Palet : MonoBehaviour
 {
+    #region Attribut
     [Header("Status")]
     private EpaletState _state = EpaletState.INACTIVE; //Current status
     [SerializeField] private float _perfectTimeThreshold = 0; //Threshold for Perfect
@@ -29,8 +30,11 @@ public class Palet : MonoBehaviour
     [SerializeField] private float _hurtTimeThreshold; //Time for red flash
     private float _hurtTime = 999; //Value
     [SerializeField] private Image _backgroundP; //Image for perfect
+    [SerializeField] private PPManager _ppManager; //Post process manager
     [SerializeField] private float _pTimeThreshold; //Time for white flash
     private float _pTime = 999; //Value
+    #endregion Attribut
+
 
     #region method
     void Start()
@@ -187,6 +191,7 @@ public class Palet : MonoBehaviour
                 ScoreManager.Instance.Score = 0;
                 ScoreManager.Instance.ScoreShakeTime = 0;
                 ScoreManager.Instance.Mult = 0;
+                _ppManager.Bounce();
                 _hurtTime = 0;
                 break;
         }

@@ -322,7 +322,10 @@ public class Ball : MonoBehaviour
     private IEnumerator EndFrame()
     {
         yield return new WaitForEndOfFrame();
-        _stopTimeThreshold = _stopTimeThresholdFast;
+
+        // _stopTimeThreshold = _stopTimeThresholdFast;
+
+        _stopTimeThreshold /= 2;
     }
     #endregion Tool
     #endregion Method
