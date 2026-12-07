@@ -1,16 +1,18 @@
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.ParticleSystem;
 
 public class SeekingParticle : MonoBehaviour
 {
     private Transform _target;
     private Vector3 _initialDir;
-    private float _mult = 4;
-    private float _finalMult = 0;
-    private float _finalMultIncrease = 6;
-    private float _multDecrease = 15;
-    private float _speed = 5;
+    [SerializeField] private float _mult = 4;
+    [SerializeField] private float _finalMult = 0;
+    [SerializeField] private float _finalMultIncrease = 6;
+    [SerializeField] private float _multDecrease = 15;
+    [SerializeField] private float _speed = 5;
     [SerializeField] private Image _img;
+    [SerializeField] private TrailRenderer _trail;
 
     public Transform Target { get => _target; set => _target = value; }
     public Image Img { get => _img; set => _img = value; }
@@ -34,6 +36,7 @@ public class SeekingParticle : MonoBehaviour
                                     Random.Range(-1f, 1f),
                                     0f
                                     ).normalized;
+        _trail.startColor = _img.color;
     }
 
     private void MoveLogic()

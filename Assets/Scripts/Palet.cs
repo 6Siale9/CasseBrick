@@ -191,7 +191,7 @@ public class Palet : MonoBehaviour
                 ScoreManager.Instance.Score = 0;
                 ScoreManager.Instance.ScoreShakeTime = 0;
                 ScoreManager.Instance.Mult = 0;
-                _ppManager.Bounce();
+                _ppManager.Damage();
                 _hurtTime = 0;
                 break;
         }

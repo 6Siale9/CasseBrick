@@ -40,6 +40,7 @@ public class Ball : MonoBehaviour
     [SerializeField] private float _waitAtSpawn; //Time before the ball moves at spawn
     [SerializeField] private float _shakeThreshold; //Speed needed for cameraShake
     [SerializeField] private DownVisual _downVisual; //Object for BrickDown activation
+    [SerializeField] private PPManager _ppManager; //Post process manager
 
     #endregion Attribut
 
@@ -90,10 +91,15 @@ public class Ball : MonoBehaviour
             {
                 _squashDir = _normal;
                 Target.Activate();
-                Particle();
+                //Particle();
                 if (_speed >= _shakeThreshold)
                 {
                     CameraManager.Instance.CameraShake(_normal);
+                }
+
+                if (_speed > _shakeThreshold * 2f) //Valeur en duuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuur
+                {
+                    _ppManager.Bounce();
                 }
 
                 #region Stop
@@ -229,7 +235,7 @@ public class Ball : MonoBehaviour
     {
         _squashDir = _normal;
         Target.Activate();
-        Particle();
+        //Particle();
 
         #region Stop
         if (_bounce == _bounceThreshold - 1 && Target.AddBounce)

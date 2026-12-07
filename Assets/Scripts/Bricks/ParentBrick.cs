@@ -6,7 +6,8 @@ public abstract class ParentBrick : MonoBehaviour
 {
     [SerializeField] protected int _hp = 2;
     private int _maxHp = 2;
-    [SerializeField] private Image _img;
+    [SerializeField] protected Image _img;
+    [SerializeField] protected Image _imgDamaged;
     [SerializeField] protected Color _color;
     [SerializeField] private Particle _particle;
 
@@ -191,6 +192,10 @@ public abstract class ParentBrick : MonoBehaviour
             
             );
         Img.color = Color.white;
+        if (_imgDamaged != null)
+        {
+            _imgDamaged.color = new Color(1, 1, 1, 1);
+        }
     }
 
 }

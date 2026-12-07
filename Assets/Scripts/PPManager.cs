@@ -7,10 +7,13 @@ public class PPManager : MonoBehaviour
     [SerializeField] private Volume _volume;
     private ChromaticAberration _cA;
     private SplitToning _sT;
+    private PaniniProjection _pP;
     [SerializeField] private float _multCA;
     [SerializeField] private float _multST;
+    [SerializeField] private float _multPP;
     private float _paraCA = 0f;
     private float _paraST = -100f;
+    private float _paraPP = 0f;
 
     private void Start()
     {
@@ -26,6 +29,7 @@ public class PPManager : MonoBehaviour
     {
         _volume.profile.TryGet<ChromaticAberration>(out _cA);
         _volume.profile.TryGet<SplitToning>(out _sT);
+        _volume.profile.TryGet<PaniniProjection>(out _pP);
     }
 
     private void EffectLogic()
@@ -40,11 +44,21 @@ public class PPManager : MonoBehaviour
             _paraST = Mathf.Clamp(_paraST - (Time.deltaTime * _multST), -100f, 100f);                            
             _sT.balance.value = _paraST;
         }
+        if (_paraPP > 0)
+        {
+            _paraPP = Mathf.Clamp(_paraPP - (Time.deltaTime * _multPP), 0f, 1f);
+            _pP.distance.value = _paraPP;
+        }
+    }
+
+    public void Damage()
+    {
+        _paraCA = 1f;
+        _paraST = 100f;
     }
 
     public void Bounce()
     {
-        _paraCA = 1f;
-        _paraST = 100f;
+        _paraPP = 1f;
     }
 }

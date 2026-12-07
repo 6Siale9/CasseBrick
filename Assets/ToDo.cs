@@ -1,8 +1,7 @@
 /*
-Tuto filling bar
+Tuto 
 Last brick = Something
 Sounds
-Hitstop also stops particles
 
 Score :
     Auteur = 1042
