@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GlobalManager : MonoBehaviour
 {
@@ -86,6 +88,14 @@ public class GlobalManager : MonoBehaviour
 
     private void EndGame()
     {
-        Time.timeScale = 0;
+        _ball.Speed = 0f;
+        StartCoroutine(NextGame());
+    }
+
+    private IEnumerator NextGame()
+    {
+        yield return new WaitForSeconds(2);
+        BestScoreFx.Instance.ShowTxt();
+        SceneManager.LoadScene(0);
     }
 }

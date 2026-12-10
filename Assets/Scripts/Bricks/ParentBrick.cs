@@ -155,6 +155,7 @@ public abstract class ParentBrick : MonoBehaviour
         }
         else if (_hp == 1)
         {
+            AudioManager.Instance.BreakSound();
             ScoreManager.Instance.Score += ScoreManager.Instance.Mult;
             Particle();
             GlobalManager.Instance.Bricks.Remove(this);

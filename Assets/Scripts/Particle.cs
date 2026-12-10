@@ -28,6 +28,7 @@ public class Particle : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
         Impulse();
         _img.color = _color;
+        _rb.linearVelocity = _dir * Time.deltaTime;
         //_trail.startColor = _color;
     }
 
@@ -35,19 +36,6 @@ public class Particle : MonoBehaviour
     void Update()
     {
         SelfDestructLogic();
-        AdvanceLogic();
-    }
-
-    private void AdvanceLogic()
-    {
-        if (!GlobalManager.Instance.Ball.Stop)
-        {
-            _rb.linearVelocity = _dir * Time.deltaTime;
-        }
-        else
-        {
-            _rb.linearVelocity = Vector2.zero;
-        }
     }
 
     private void Impulse()
@@ -65,10 +53,7 @@ public class Particle : MonoBehaviour
     {
         if (_lifeTime < _lifeTimeThreshold)
         {
-            if (!GlobalManager.Instance.Ball.Stop)
-            {
-                _lifeTime += Time.deltaTime;
-            }
+            _lifeTime += Time.deltaTime;
         }
         else
         {

@@ -85,7 +85,7 @@ public class Palet : MonoBehaviour
 
     private void InputLogic()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) ||Input.GetMouseButtonDown(0))
         {
             if (_state == EpaletState.INACTIVE)
             {
@@ -179,6 +179,7 @@ public class Palet : MonoBehaviour
                 ScoreManager.Instance.ScoreShakeTime = 0;
                 break;
             case EpaletState.PERFECT:
+                AudioManager.Instance.PerfectSound();
                 GlobalManager.Instance.Ball.Speed += ScoreManager.Instance.Mult + 1;
                 ScoreManager.Instance.Score += 10;
                 ScoreManager.Instance.ScoreShakeTime = 0;
@@ -187,6 +188,7 @@ public class Palet : MonoBehaviour
                 break;
             case EpaletState.INACTIVE:
             case EpaletState.ONCOOLDOWN:
+                AudioManager.Instance.DamageSound();
                 GlobalManager.Instance.Ball.Speed = 10f;
                 ScoreManager.Instance.Score = 0;
                 ScoreManager.Instance.ScoreShakeTime = 0;

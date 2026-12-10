@@ -89,6 +89,7 @@ public class Ball : MonoBehaviour
         {
             if (transform.position.x == _destination.x && transform.position.y == _destination.y) //Activate if ball is at destination
             {
+                AudioManager.Instance.BounceSound();
                 _squashDir = _normal;
                 Target.Activate();
                 //Particle();

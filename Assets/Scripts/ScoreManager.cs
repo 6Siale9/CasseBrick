@@ -51,6 +51,11 @@ public class ScoreManager : MonoBehaviour
             _bestScore = _score;
         }
 
+        if (_bestScore > BestScoreFx.Instance.Score)
+        {
+            BestScoreFx.Instance.Score = _bestScore;
+        }
+
         _multTxt.text = Mult.ToString();
 
         float s = Mathf.Round(_score);
